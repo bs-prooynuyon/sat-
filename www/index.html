@@ -1,0 +1,284 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Wolvox Fiyat ve Etiket</title>
+<style>
+:root{--bg:#eceef1;--card:#fff;--ink:#27303a;--mute:#6b7683;--line:#dde1e6;--blue:#2f5f94;--blue2:#274f7b;--sun:#f3dc8c;--sunink:#5a4a12;--red:#c0392b;--redbg:#fbe9e7;--ok:#3d7a57;color-scheme:light}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{height:100%;margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.4 "Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;padding-top:env(safe-area-inset-top,0px)}
+#app{max-width:520px;margin:0 auto;height:100%;display:flex;flex-direction:column;position:relative}
+.tab{display:none;flex:1;min-height:0;flex-direction:column}
+.tab.on{display:flex}
+.scroll{flex:1;overflow-y:auto;padding:12px 14px 16px}
+button{font:inherit;border:0;cursor:pointer;color:inherit;background:none}
+button:focus-visible,input:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+.head{background:var(--blue);color:#fff;padding:14px 16px 16px;border-radius:0 0 22px 22px}
+.cust{font-size:14px;opacity:.85;display:flex;justify-content:space-between}
+.total{font-size:40px;font-weight:700;letter-spacing:-.5px;margin:2px 0 6px}
+.ratio{display:flex;justify-content:space-between;align-items:center;background:var(--blue2);border-radius:12px;padding:8px 12px;font-size:14px}
+.ratio b{font-size:20px}
+.scan{display:flex;gap:8px;margin:14px 14px 0;background:var(--sun);padding:8px;border-radius:16px}
+.scan input{flex:1;min-width:0;height:52px;border:0;border-radius:12px;padding:0 14px;font-size:18px;background:#fffdf4;color:var(--ink)}
+.cam{width:52px;height:52px;border-radius:12px;background:var(--blue);color:#fff;font-size:22px}
+.msg{margin:8px 16px 0;font-size:14px;min-height:20px;color:var(--mute)}
+.msg.err{color:var(--red);font-weight:600}
+.item{background:var(--card);border-radius:16px;padding:12px 14px;margin-bottom:10px;display:flex;gap:12px;align-items:center}
+.item .t{flex:1;min-width:0}
+.name{font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.sub{font-size:13px;color:var(--mute)}
+.sum{font-weight:700;white-space:nowrap}
+.step{display:flex;align-items:center;background:var(--bg);border-radius:12px}
+.step button{width:44px;height:44px;font-size:22px;color:var(--blue);font-weight:700}
+.step span{min-width:26px;text-align:center;font-weight:700}
+.empty{text-align:center;color:var(--mute);padding:36px 16px}
+.bar{display:flex;gap:8px;padding:10px 14px;background:var(--card);border-top:1px solid var(--line)}
+.btn{flex:1;height:48px;border-radius:14px;background:var(--bg);color:var(--blue);font-weight:600}
+.btn.pri{background:var(--blue);color:#fff}
+.btn.warn{color:var(--red)}
+.search{margin:12px 14px 0;width:calc(100% - 28px);height:50px;border:1px solid var(--line);border-radius:14px;padding:0 14px;font-size:16px;background:var(--card);color:var(--ink)}
+.title{padding:16px 16px 0;font-size:22px;font-weight:700}
+.chips{display:flex;gap:8px;padding:12px 14px 0;overflow-x:auto}
+.chip{flex:none;height:42px;padding:0 16px;border-radius:21px;background:var(--card);border:1px solid var(--line);font-weight:600;color:var(--mute)}
+.chip.on{background:var(--blue);border-color:var(--blue);color:#fff}
+.price{font-weight:700;text-align:right;white-space:nowrap}
+.up{color:var(--red);font-size:13px}.down{color:var(--ok);font-size:13px}
+.tag{display:inline-block;background:var(--redbg);color:var(--red);font-size:12px;font-weight:700;padding:2px 8px;border-radius:8px;margin-top:4px}
+.tag.ok{background:#e4f1ea;color:var(--ok)}
+.sel{outline:3px solid var(--blue)}
+.prev{background:var(--card);border-radius:16px;padding:14px;margin:0 14px 10px}
+.lbl{position:relative;width:219px;height:151px;background:#fff;border:1px solid #c9ced4;box-shadow:0 1px 6px #0002;margin:8px auto;color:#000;font-family:Tahoma,Verdana,sans-serif;overflow:hidden}
+.lbl>*{position:absolute;white-space:nowrap}
+.lbl .n{left:8px;top:8px;width:202px;font:700 12px/17px Tahoma,Verdana,sans-serif;overflow:hidden}
+.lbl .p{left:15px;top:25px;font:700 35px/43px Tahoma,Verdana,sans-serif}
+.lbl .p span{font-size:21px;vertical-align:top;position:relative;top:2px;margin-left:2px}
+.lbl .d{left:16px;top:68px;width:202px;font:16px/20px Tahoma,Verdana,sans-serif;overflow:hidden}
+.lbl .bc{left:8px;top:94px;width:180px;text-align:center}
+.lbl .bc svg{display:block;margin:0 auto;width:112px;height:26px;shape-rendering:crispEdges}
+.lbl .bc .no{font:700 15px/17px Arial,sans-serif;margin-top:2px;letter-spacing:.5px}
+.cap{text-align:center;font-size:12px;color:var(--mute)}
+.nav{display:flex;background:var(--card);border-top:1px solid var(--line);padding-bottom:env(safe-area-inset-bottom,0px)}
+.nav button{flex:1;padding:8px 4px 8px;font-size:12px;font-weight:600;color:var(--mute);display:flex;flex-direction:column;align-items:center;gap:2px}
+.nav button .i{font-size:22px}
+.nav button.on{color:var(--blue)}
+.sheet{position:absolute;inset:0;background:#27303a66;display:none;align-items:flex-end;z-index:5}
+.sheet.on{display:flex}
+.sheet>div{background:var(--bg);width:100%;max-height:82%;border-radius:22px 22px 0 0;display:flex;flex-direction:column;padding-bottom:env(safe-area-inset-bottom,0px)}
+.sheet .scroll{padding-top:6px}
+.toast{position:absolute;left:50%;bottom:90px;transform:translateX(-50%);background:var(--ink);color:#fff;padding:10px 16px;border-radius:12px;font-size:14px;opacity:0;pointer-events:none;transition:opacity .2s;z-index:9;max-width:90%;text-align:center}
+.toast.on{opacity:1}
+video{width:100%;border-radius:14px;background:#000;max-height:260px}
+@media (prefers-reduced-motion:reduce){.toast{transition:none}}
+</style>
+</head>
+<body>
+<div id="app">
+
+<section class="tab on" id="t1">
+  <div class="head">
+    <div class="cust"><span>Müşteri: GENEL Müşteri</span><span id="clock"></span></div>
+    <div class="total" id="total">0,00 TL</div>
+    <div class="ratio"><span>Top. Ürün Miktarı/Sayısı</span><b id="ratio">0 / 0</b></div>
+  </div>
+  <div class="scan">
+    <input id="bc" inputmode="numeric" placeholder="Barkod yazın" autocomplete="off">
+    <button class="cam" id="camBtn" aria-label="Kamera ile okut">📷</button>
+  </div>
+  <div class="msg" id="msg">Örnek barkod: 8680508952371</div>
+  <div class="scroll" id="cart"></div>
+  <div class="bar">
+    <button class="btn" id="findBtn">Stok Bul</button>
+    <button class="btn warn" id="clearBtn">Sepeti Temizle</button>
+  </div>
+</section>
+
+<section class="tab" id="t2">
+  <div class="title">Tüm Ürünler</div>
+  <input class="search" id="q2" placeholder="Barkod veya ürün adı ara">
+  <div class="scroll" id="all"></div>
+  <div class="bar"><button class="btn pri" id="sendQ">Yazdırma kuyruğuna gönder (<span id="qn">0</span>)</button></div>
+</section>
+
+<section class="tab" id="t3">
+  <div class="title">Fiyatı Değişenler</div>
+  <div class="chips" id="chips">
+    <button class="chip on" data-f="today">Bugün</button>
+    <button class="chip" data-f="week">Son 7 Gün</button>
+    <button class="chip" data-f="np">Etiketi Basılmamışlar</button>
+  </div>
+  <div class="scroll" id="chg" style="flex:1"></div>
+  <div class="prev" id="prev"></div>
+  <div class="bar"><button class="btn pri" id="printOne">Seçili etiketi yazdır</button></div>
+</section>
+
+<nav class="nav">
+  <button class="on" data-t="t1"><span class="i">🛒</span>Fiyat &amp; Sepet</button>
+  <button data-t="t2"><span class="i">🏷️</span>Ürün Listesi</button>
+  <button data-t="t3"><span class="i">🔔</span>Etiket Merkezi</button>
+</nav>
+
+<div class="sheet" id="sheet"><div>
+  <div class="title" style="display:flex;justify-content:space-between;align-items:center">Stok Bul<button id="closeS" class="chip" style="height:38px">Kapat</button></div>
+  <input class="search" id="q1" placeholder="Ürün adı yazın">
+  <div class="scroll" id="found"></div>
+</div></div>
+
+<div class="sheet" id="camSheet"><div style="padding:16px">
+  <video id="vid" playsinline muted></video>
+  <p class="cap" id="camNote">Barkodu kameraya tutun.</p>
+  <button class="btn" id="camClose" style="width:100%">Kamerayı kapat</button>
+</div></div>
+
+<div class="toast" id="toast"></div>
+</div>
+
+<script>
+const P=[
+ {b:"8680508952371",n:"SEHER SPORCU ATLET",d:"ŞİRİN BEBE VE İÇ GİYİM",p:100,o:90,day:0,pr:false},
+ {b:"6680000000193",n:"BEBEK ZIBIN 0-3 AY",d:"ŞİRİN BEBE VE İÇ GİYİM",p:250,o:275,day:0,pr:false},
+ {b:"8680000000425",n:"ÇOCUK ÇORAP 3LÜ",d:"ŞİRİN BEBE VE İÇ GİYİM",p:85,o:85,day:3,pr:true},
+ {b:"8680000000432",n:"KADIN PİJAMA TAKIM",d:"ŞİRİN BEBE VE İÇ GİYİM",p:420,o:380,day:2,pr:false},
+ {b:"8680000000449",n:"ERKEK BOKSER 2Lİ",d:"ŞİRİN BEBE VE İÇ GİYİM",p:150,o:165,day:5,pr:true},
+ {b:"8680000000456",n:"BEBEK BATTANİYE",d:"ŞİRİN BEBE VE İÇ GİYİM",p:310,o:310,day:12,pr:true},
+ {b:"8680000000463",n:"ÇOCUK TAYT",d:"ŞİRİN BEBE VE İÇ GİYİM",p:120,o:100,day:6,pr:false}
+];
+const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
+const tl=v=>v.toLocaleString("tr-TR",{minimumFractionDigits:2,maximumFractionDigits:2});
+const cart={}, queue={}; let filter="today", sel=null, toastT;
+const find=b=>P.find(x=>x.b===b);
+function toast(m){const t=$("#toast");t.textContent=m;t.classList.add("on");clearTimeout(toastT);toastT=setTimeout(()=>t.classList.remove("on"),2200)}
+function say(m,e){const x=$("#msg");x.textContent=m;x.className="msg"+(e?" err":"")}
+
+function barcodeSVG(code){
+  let x=6,out="";const bars=[];
+  bars.push(1,1,1);
+  for(const ch of code){const d=+ch||0;[1+(d%3),1+((d*7+1)%2),1+((d+2)%3),1+((d*3)%2)].forEach(w=>bars.push(w))}
+  bars.push(1,1,1);
+  const total=bars.reduce((a,b)=>a+b,0)+12;
+  bars.forEach((w,i)=>{if(i%2===0)out+=`<rect x="${x}" y="0" width="${w}" height="40" fill="#000"/>`;x+=w});
+  return `<svg viewBox="0 0 ${total} 40" preserveAspectRatio="none" aria-hidden="true">${out}</svg>`;
+}
+function ean(code){
+  if(!/^\d{13}$/.test(code))return "";
+  const L=["0001101","0011001","0010011","0111101","0100011","0110001","0101111","0111011","0110111","0001011"];
+  const R=L.map(s=>s.replace(/./g,c=>c==="0"?"1":"0")), G=R.map(s=>[...s].reverse().join(""));
+  const par=["LLLLLL","LLGLGG","LLGGLG","LLGGGL","LGLLGG","LGGLLG","LGGGLL","LGLGLG","LGLGGL","LGGLGL"][+code[0]];
+  let bits="101";
+  for(let i=0;i<6;i++){const d=+code[i+1];bits+=(par[i]==="L"?L:G)[d]}
+  bits+="01010";
+  for(let i=7;i<13;i++)bits+=R[+code[i]];
+  bits+="101";
+  let r="";[...bits].forEach((c,i)=>{if(c==="1")r+=`<rect x="${i+5}" y="0" width="1" height="40" fill="#000"/>`});
+  return `<svg viewBox="0 0 ${bits.length+10} 40" preserveAspectRatio="none" aria-hidden="true">${r}</svg>`;
+}
+function label(p){
+  const [a,c]=tl(p.p).split(",");
+  return `<div class="lbl"><div class="n">${p.n}</div><div class="p">${a},${c}<span>TL</span></div><div class="d">${p.d}</div><div class="bc">${ean(p.b)}<div class="no">${p.b[0]} ${p.b.slice(1)}</div></div></div>`;
+}
+
+/* Sepet */
+function addCode(code){
+  code=code.trim(); if(!code)return;
+  const p=find(code);
+  if(!p){say("Ürün bulunamadı: "+code,true);return}
+  cart[code]=(cart[code]||0)+1; say(p.n+" sepete eklendi."); renderCart();
+}
+function renderCart(){
+  const keys=Object.keys(cart); let sum=0,qty=0;
+  $("#cart").innerHTML=keys.length?keys.map(k=>{const p=find(k),q=cart[k];sum+=p.p*q;qty+=q;
+    return `<div class="item"><div class="t"><div class="name">${p.n}</div><div class="sub">${p.b} · ${tl(p.p)} TL</div></div>
+    <div class="step"><button data-a="-" data-k="${k}" aria-label="Azalt">−</button><span>${q}</span><button data-a="+" data-k="${k}" aria-label="Artır">+</button></div>
+    <div class="sum">${tl(p.p*q)}</div></div>`}).join(""):`<div class="empty">Sepet boş. Barkod yazın veya kameraya basın.</div>`;
+  $("#total").textContent=tl(sum)+" TL"; $("#ratio").textContent=qty+" / "+keys.length;
+}
+$("#cart").onclick=e=>{const b=e.target.closest("button");if(!b)return;const k=b.dataset.k;
+  cart[k]+=b.dataset.a==="+"?1:-1; if(cart[k]<=0)delete cart[k]; renderCart()};
+$("#bc").addEventListener("keydown",e=>{if(e.key==="Enter"){addCode(e.target.value);e.target.value=""}});
+$("#clearBtn").onclick=()=>{Object.keys(cart).forEach(k=>delete cart[k]);renderCart();say("Sepet temizlendi.")};
+
+/* Stok Bul */
+function foundList(){
+  const q=$("#q1").value.toLocaleLowerCase("tr-TR");
+  const r=P.filter(p=>!q||p.n.toLocaleLowerCase("tr-TR").includes(q)||p.b.includes(q));
+  $("#found").innerHTML=r.map(p=>`<div class="item"><div class="t"><div class="name">${p.n}</div><div class="sub">${p.b}</div></div><div class="price">${tl(p.p)} TL</div><button class="btn pri" style="flex:none;width:76px;height:44px" data-b="${p.b}">Ekle</button></div>`).join("")||`<div class="empty">Eşleşen ürün yok.</div>`;
+}
+$("#findBtn").onclick=()=>{$("#sheet").classList.add("on");foundList();$("#q1").focus()};
+$("#closeS").onclick=()=>$("#sheet").classList.remove("on");
+$("#q1").oninput=foundList;
+$("#found").onclick=e=>{const b=e.target.closest("button");if(b){addCode(b.dataset.b);$("#sheet").classList.remove("on")}};
+
+/* Kamera */
+let stream,loop;
+async function openCam(){
+  const C=window.Capacitor,BS=C&&C.isNativePlatform&&C.isNativePlatform()&&C.Plugins&&C.Plugins.BarcodeScanner;
+  if(BS){
+    try{
+      const pr=await BS.requestPermissions();
+      if(pr.camera!=="granted"&&pr.camera!=="limited"){toast("Kamera izni gerekli. Telefon ayarlarından izin verin.");return}
+      try{const a=await BS.isGoogleBarcodeScannerModuleAvailable();if(!a.available){toast("Okuyucu modülü indiriliyor, birkaç saniye sonra tekrar deneyin.");await BS.installGoogleBarcodeScannerModule();return}}catch(e){}
+      const r=await BS.scan();
+      if(r.barcodes&&r.barcodes[0])addCode(r.barcodes[0].rawValue);
+    }catch(e){toast("Okuma tamamlanmadı. Barkodu elle yazabilirsiniz.")}
+    return;
+  }
+  $("#camSheet").classList.add("on");
+  if(!("BarcodeDetector" in window)||!navigator.mediaDevices){$("#camNote").textContent="Bu tarayıcı kamera okumayı desteklemiyor. Barkodu elle yazın.";return}
+  try{
+    stream=await navigator.mediaDevices.getUserMedia({video:{facingMode:"environment"}});
+    const v=$("#vid");v.srcObject=stream;await v.play();
+    const det=new BarcodeDetector({formats:["ean_13","ean_8","code_128","upc_a"]});
+    loop=setInterval(async()=>{try{const r=await det.detect(v);if(r[0]){addCode(r[0].rawValue);closeCam()}}catch(e){}},400);
+  }catch(e){$("#camNote").textContent="Kamera açılamadı. İzin verin veya barkodu elle yazın."}
+}
+function closeCam(){clearInterval(loop);if(stream)stream.getTracks().forEach(t=>t.stop());stream=null;$("#camSheet").classList.remove("on")}
+$("#camBtn").onclick=openCam;$("#camClose").onclick=closeCam;
+
+/* Ürün listesi */
+function renderAll(){
+  const q=$("#q2").value.toLocaleLowerCase("tr-TR");
+  const r=P.filter(p=>!q||p.n.toLocaleLowerCase("tr-TR").includes(q)||p.b.includes(q));
+  $("#all").innerHTML=r.map(p=>{const n=queue[p.b]||0;
+   return `<div class="item"><div class="t"><div class="name">${p.n}</div><div class="sub">${p.b}</div><div class="sub">${tl(p.p)} TL</div></div>
+   <div class="step"><button data-a="-" data-k="${p.b}" aria-label="Etiket adedini azalt">−</button><span>${n}</span><button data-a="+" data-k="${p.b}" aria-label="Etiket adedini artır">+</button></div></div>`}).join("")||`<div class="empty">Eşleşen ürün yok.</div>`;
+  $("#qn").textContent=Object.values(queue).reduce((a,b)=>a+b,0);
+}
+$("#q2").oninput=renderAll;
+$("#all").onclick=e=>{const b=e.target.closest("button");if(!b)return;const k=b.dataset.k;
+  queue[k]=Math.max(0,(queue[k]||0)+(b.dataset.a==="+"?1:-1)); if(!queue[k])delete queue[k]; renderAll()};
+$("#sendQ").onclick=()=>{const n=Object.values(queue).reduce((a,b)=>a+b,0);
+  if(!n){toast("Önce etiket adedi seçin.");return}
+  Object.keys(queue).forEach(k=>{find(k).pr=true;delete queue[k]});
+  renderAll();toast(n+" etiket bilgisayara gönderildi (58x40, Argox OS-214 Plus).")};
+
+/* Etiket merkezi */
+function changed(){
+  return P.filter(p=>p.p!==p.o||p.day<=7).filter(p=>p.p!==p.o).filter(p=>
+    filter==="today"?p.day===0:filter==="week"?p.day<=7:!p.pr);
+}
+function renderChg(){
+  const r=changed(); if(sel&&!r.find(p=>p.b===sel))sel=null; if(!sel&&r[0])sel=r[0].b;
+  $("#chg").innerHTML=r.map(p=>{const up=p.p>p.o;
+   return `<div class="item ${p.b===sel?"sel":""}" data-b="${p.b}"><div class="t"><div class="name">${p.n}</div><div class="sub">${p.day===0?"Bugün":p.day+" gün önce"}</div>
+   ${p.pr?'<span class="tag ok">Etiket basıldı</span>':'<span class="tag">Etiket basılmadı</span>'}</div>
+   <div class="price">${tl(p.p)} TL<div class="${up?"up":"down"}">${up?"▲":"▼"} eski ${tl(p.o)}</div></div></div>`}).join("")||`<div class="empty">Bu filtrede ürün yok.</div>`;
+  const s=sel&&find(sel);
+  $("#prev").innerHTML=s?label(s)+`<div class="cap">58 x 40 mm · etiket tasarımınıza göre</div>`:`<div class="cap">Önizleme için bir ürün seçin.</div>`;
+  $("#chg").style.maxHeight="38vh";
+}
+$("#chg").onclick=e=>{const i=e.target.closest(".item");if(i){sel=i.dataset.b;renderChg()}};
+$("#chips").onclick=e=>{const c=e.target.closest(".chip");if(!c)return;$$("#chips .chip").forEach(x=>x.classList.remove("on"));c.classList.add("on");filter=c.dataset.f;renderChg()};
+$("#printOne").onclick=()=>{if(!sel){toast("Önce ürün seçin.");return}const p=find(sel);p.pr=true;renderChg();toast(p.n+" etiketi kuyruğa gönderildi.")};
+
+/* Gezinme */
+$(".nav").onclick=e=>{const b=e.target.closest("button");if(!b)return;
+  $$(".nav button").forEach(x=>x.classList.toggle("on",x===b));
+  $$(".tab").forEach(t=>t.classList.toggle("on",t.id===b.dataset.t));
+  if(b.dataset.t==="t2")renderAll(); if(b.dataset.t==="t3")renderChg()};
+
+const tick=()=>$("#clock").textContent=new Date().toLocaleTimeString("tr-TR",{hour:"2-digit",minute:"2-digit"});
+tick();setInterval(tick,30000);renderCart();
+</script>
+</body>
+</html>
